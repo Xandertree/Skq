@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Savvy Kitty Queen</title>
+<meta name="description" content="Savvy Kitty Queen pricing: start small, get your plan, or have it done for you — structure designed to pay for itself.">
+<style>
+  :root{
+    --plum:#2b0b38;
+    --paper:#fbf9fd;
+    --surface:#ffffff;
+    --ink:#221729;
+    --muted:#695b70;
+    --lavender:#eee5f2;
+    --gold:#c49a45;
+    --gold-bright:#e7c879;
+    --gold-soft:#f5ecd5;
+    --line:rgba(55,20,66,.16);
+    --shadow:0 24px 70px rgba(35,9,46,.18);
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{
+    text-align:center;
+    padding:64px 20px 40px;
+  }
+  .brand{
+    font-family:var(--serif);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:.8rem;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:2.6rem;
+    color:var(--plum);
+    line-height:1.15;
+    margin-bottom:16px;
+  }
+  .intro{
+    max-width:620px;
+    margin:0 auto;
+    color:var(--muted);
+    font-size:1.05rem;
+  }
+  .intro strong{color:var(--plum);font-weight:600}
+  section{padding:28px 0}
+  .section-label{
+    font-family:var(--serif);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:.75rem;
+    color:var(--gold);
+    text-align:center;
+    margin-bottom:8px;
+  }
+  h2{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.9rem;
+    color:var(--plum);
+    text-align:center;
+    margin-bottom:10px;
+  }
+  .section-sub{
+    text-align:center;
+    color:var(--muted);
+    max-width:600px;
+    margin:0 auto 28px;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:720px){
+    .cards,.cards.two{grid-template-columns:1fr}
+    h1{font-size:2.1rem}
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px 24px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+  }
+  .card h3{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.25rem;
+    color:var(--plum);
+    margin-bottom:6px;
+  }
+  .price{
+    font-family:var(--serif);
+    font-size:2rem;
+    color:var(--plum);
+    margin:6px 0 4px;
+  }
+  .price small{
+    font-size:.85rem;
+    color:var(--muted);
+    font-family:var(--sans);
+  }
+  .card p{color:var(--muted);font-size:.95rem}
+  .card ul{
+    list-style:none;
+    margin:14px 0 0;
+  }
+  .card ul li{
+    padding:6px 0 6px 22px;
+    position:relative;
+    color:var(--ink);
+    font-size:.95rem;
+    border-top:1px solid var(--line);
+  }
+  .card ul li::before{
+    content:"✦";
+    position:absolute;
+    left:0;
+    color:var(--gold);
+    font-size:.8rem;
+    top:9px;
+  }
+  .card.featured{
+    background:var(--plum);
+    border-color:var(--plum);
+  }
+  .card.featured h3,.card.featured .price{color:var(--gold-bright)}
+  .card.featured p,.card.featured ul li{color:#f5eef7}
+  .card.featured ul li{border-top-color:rgba(235,216,239,.16)}
+  .tag{
+    display:inline-block;
+    background:var(--gold-soft);
+    color:#8b641d;
+    border-radius:999px;
+    padding:3px 12px;
+    font-size:.75rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    align-self:flex-start;
+  }
+  .card.featured .tag{background:rgba(231,200,121,.18);color:var(--gold-bright)}
+  .guarantee{
+    background:var(--gold-soft);
+    border:1px solid var(--gold);
+    border-radius:18px;
+    padding:32px 28px;
+    text-align:center;
+  }
+  .guarantee h2{margin-bottom:12px}
+  .guarantee p{
+    font-family:var(--serif);
+    font-size:1.25rem;
+    color:var(--plum);
+    max-width:640px;
+    margin:0 auto;
+    line-height:1.5;
+  }
+  .split-nums{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    text-align:center;
+  }
+  @media (max-width:720px){.split-nums{grid-template-columns:1fr}}
+  .split-num .num{
+    font-family:var(--serif);
+    font-size:2.6rem;
+    color:var(--gold);
+  }
+  .split-num h3{
+    font-family:var(--serif);
+    font-weight:400;
+    color:var(--plum);
+    font-size:1.1rem;
+    margin:4px 0;
+  }
+  .split-num p{color:var(--muted);font-size:.92rem}
+  .retainer{
+    text-align:center;
+    background:var(--lavender);
+    border-radius:18px;
+    padding:30px 24px;
+  }
+  .retainer .price{margin-top:2px}
+  .retainer p{color:var(--muted);max-width:520px;margin:0 auto}
+  .cta{text-align:center;padding:44px 0 8px}
+  .cta a{
+    display:inline-block;
+    background:var(--plum);
+    color:#fff8e9;
+    font-family:var(--serif);
+    font-size:1.1rem;
+    letter-spacing:.04em;
+    text-decoration:none;
+    padding:16px 38px;
+    border-radius:999px;
+    box-shadow:var(--shadow);
+  }
+  .cta a:hover{background:#3a1047}
+  .cta p{color:var(--muted);margin-top:14px;font-size:.92rem}
+  footer{
+    text-align:center;
+    padding:48px 20px 40px;
+    color:var(--muted);
+    font-size:.85rem;
+  }
+  footer .foot-brand{
+    font-family:var(--serif);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-size:.75rem;
+    margin-bottom:8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Savvy Kitty Queen</div>
+    <h1>Pricing</h1>
+    <p class="intro">Own your power. Build your empire. Every option here is <strong>structure designed to pay for itself</strong> — start where you are, and step up when you're ready.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Start Smaller</div>
+    <h2>Tools you can use tonight</h2>
+    <p class="section-sub">Digital, pay once, yours to keep. No calls, no commitment — just the essentials, in your hands.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Queen's Starter Kit</h3>
+        <div class="price">$30</div>
+        <p>Your screening &amp; safety checklist, deposit policy template, boundary scripts, and a one-page guide to separating your money.</p>
+      </div>
+      <div class="card">
+        <h3>Single Playbook</h3>
+        <div class="price">$50</div>
+        <p>One deep-dive module of your choice — go all in on the area of your business that needs it most.</p>
+      </div>
+      <div class="card">
+        <h3>Empire Basics Pack</h3>
+        <div class="price">$100</div>
+        <p>Every module, plus the full template pack. The complete foundation, all at once.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Your Personal Plan</div>
+    <h2>The Plan</h2>
+    <p class="section-sub">A plan built from your business — not a template with your name on it.</p>
+    <div class="card" style="max-width:560px;margin:0 auto">
+      <span class="tag">Do it yourself, with a map</span>
+      <h3>The Plan</h3>
+      <div class="price">$250 <small>one-time</small></div>
+      <p>or $100 a day for 3 workdays</p>
+      <ul>
+        <li>Full intake analysis of your business as it stands</li>
+        <li>Your gaps, ranked worst-first</li>
+        <li>A written, personalized plan</li>
+        <li>The full template pack</li>
+        <li>One 45-minute walkthrough call</li>
+        <li>The Empire Basics Pack — every module — included free</li>
+      </ul>
+    </div>
+    <p class="section-sub" style="margin-top:18px">Everything you pay on the DIY path credits toward the Audit if you step up — the plan money is never charged twice.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Done For You</div>
+    <h2>Full Service Audit</h2>
+    <p class="section-sub">Ninety days of hands-on work in your business, done for you. Choose how you pay — the work is the same either way.</p>
+    <div class="cards two">
+      <div class="card">
+        <span class="tag">Simple &amp; settled</span>
+        <h3>Flat</h3>
+        <div class="price">$750 <small>for the quarter</small></div>
+        <p>Paid up front, and it's settled — no math after that, just the work. Rather split it? Paying ahead is always cheaper; paying behind costs double: monthly $250 in advance or $500 in arrears · weekly $125 in advance or $250 in arrears · daily on workdays $100 in advance or $200 in arrears.</p>
+      </div>
+      <div class="card featured">
+        <span class="tag">Pay out of what you make</span>
+        <h3>Percentage</h3>
+        <div class="price">10–20% <small>of what you make</small></div>
+        <p>Two ways to run it, your pick — both figured from your deposits, with your average day set from your previous 90 days and locked before we start. <strong>Standard:</strong> 10% of each day, never more than $50 a day — the same deal every day. <strong>Growth:</strong> 20% of a day, only on days that beat your average day, never more than $100 a day — a day at or below your average costs you nothing. A $500 day is $50 on Standard, $100 on Growth. This option means we track your numbers together, openly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="guarantee">
+      <div class="section-label">The Guarantee</div>
+      <h2>My word, in writing</h2>
+      <p>Pay for your Audit up front, and if your business doesn't grow over your first 90 days, your next 90 days are on me.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">How Every Dollar Moves</div>
+    <h2>The Split</h2>
+    <p class="section-sub">While we work together, your money moves in a set order — so it stays separated, and your business starts funding itself.</p>
+    <div class="split-nums">
+      <div class="split-num">
+        <div class="num">1st</div>
+        <h3>The work is covered</h3>
+        <p>Your fee for the day, capped — never more than your plan's daily max.</p>
+      </div>
+      <div class="split-num">
+        <div class="num">3/8</div>
+        <h3>Is your pay</h3>
+        <p>Of what remains, three-eighths is yours, out of the business — on purpose, every time.</p>
+      </div>
+      <div class="split-num">
+        <div class="num">5/8</div>
+        <h3>Goes back in</h3>
+        <p>The rest goes into your business account — expenses and taxes included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="retainer">
+      <div class="section-label">After the Audit</div>
+      <h2>Stay on call</h2>
+      <div class="price">$375 <small>up front</small></div>
+      <p>The Retainer keeps me in your corner after your Audit ends — your structure maintained, your questions answered, your next move planned. Exactly half the Audit flat, every way you slice it: $375 for 90 days up front, $250 a month, $125 a week, or $50 a day on workdays — or the same percentage doors as the Audit: Standard at 10% of each day capped at $50 a day, or Growth at 20% on better-than-average days capped at $100 a day.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <a href="https://intake.savvykittyqueen.com">Start with the intake</a>
+    <p>Every plan starts there. Tell me where your business is — I'll show you where it goes.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-brand">Savvy Kitty Queen</div>
+  <div>Own it. Build it. Thrive.</div>
+</footer>
+
+</body>
+</html>
